@@ -1,0 +1,68 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure (Debug)",
+            "type": "shell",
+            "command": "${env:STM32CLT_PATH}/CMake/bin/cmake.exe",
+            "args": [
+                "--preset",
+                "Debug"
+            ],
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake: Build (Debug)",
+            "type": "shell",
+            "command": "${env:STM32CLT_PATH}/CMake/bin/cmake.exe",
+            "args": [
+                "--build",
+                "--preset",
+                "Debug",
+                "-j8"
+            ],
+            "dependsOn": "CMake: Configure (Debug)",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Flash: STM32CubeProgrammer (SWD)",
+            "type": "shell",
+            "command": "${env:STM32CLT_PATH}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=SWD",
+                "freq=4000",
+                "mode=Normal",
+                "reset=SWrst",
+                "-w",
+                "${workspaceFolder}/build/Debug/STM32F407ZGT6_LVGL9_MSP2807.hex",
+                "-v",
+                "-rst"
+            ],
+            "dependsOn": "CMake: Build (Debug)",
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash: Direct Prebuilt HEX (SWD, No Rebuild)",
+            "type": "shell",
+            "command": "${env:STM32CLT_PATH}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=SWD",
+                "freq=4000",
+                "mode=Normal",
+                "reset=SWrst",
+                "-w",
+                "${workspaceFolder}/Firmware/STM32F407ZGT6_LVGL9_MSP2807.hex",
+                "-v",
+                "-rst"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Launch ST-Link GDB Server",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+            "runEntry": "main",
+            "serverInterfaceFrequency": "4000",
+            "serverReset": "Software system reset",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/STM32F407ZGT6_LVGL9_MSP2807.elf",
+                    "symbolFileName": "${workspaceFolder}/build/Debug/STM32F407ZGT6_LVGL9_MSP2807.elf"
+                }
+            ]
+        },
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Flash Prebuilt Firmware (No Rebuild)",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "runEntry": "main",
+            "serverInterfaceFrequency": "4000",
+            "serverReset": "Software system reset",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/Firmware/STM32F407ZGT6_LVGL9_MSP2807.elf",
+                    "symbolFileName": "${workspaceFolder}/Firmware/STM32F407ZGT6_LVGL9_MSP2807.elf"
+                }
+            ]
+        }
+    ]
+}
